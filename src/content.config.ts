@@ -13,12 +13,9 @@ const blog = defineCollection({
 			// Transform string to Date object
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
-			heroImage: z.optional(image()),
-			tags: z.array(z.string()).optional(),
-			weapon: z.string().optional(),
-			source: z.string().optional(),
-			level: z.string().optional(),
-			lessonNumber: z.number().optional(),
+			heroImage: image().optional(),
+			author: z.string().optional(),
+			tags: z.array(z.string()).default([]),
 			draft: z.boolean().optional(),
 		}),
 });

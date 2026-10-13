@@ -1,27 +1,33 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import Divider from "../components/Divider.astro";
+import { withBase } from "../consts";
 
 interface Props {
   title: string;
   description: string;
   pubDate: Date;
   updatedDate?: Date;
-  weapon?: string;
-  source?: string;
-  level?: string;
+  author?: string;
   tags?: string[];
+  heroImage?: any;
 }
 const {
   title,
   description,
   pubDate,
   updatedDate,
-  weapon,
-  source,
-  level,
+  author,
   tags = [],
+  heroImage,
 } = Astro.props;
+
+const imageSrc =
+  typeof heroImage === "object" && heroImage !== null && "src" in heroImage
+    ? heroImage.src
+    : typeof heroImage === "string"
+      ? withBase(heroImage)
+      : null;
 
 const formatted = pubDate.toLocaleDateString("vi-VN", {
   day: "2-digit",
@@ -31,20 +37,29 @@ const formatted = pubDate.toLocaleDateString("vi-VN", {
 ---
 
 <BaseLayout title={title} description={description} heroCompact>
-  <Fragment slot="hero">
-    <h1>{title}</h1>
-  </Fragment>
-
   <article class="prose">
     <p class="eyebrow">{formatted}{updatedDate && " · đã cập nhật"}</p>
 
-    <p class="meta-line">
-      {weapon && <span class="tag">{weapon}</span>}
-      {level && <span class="tag">{level}</span>}
-      {source && <span class="tag">Nguồn: {source}</span>}
-    </p>
+    {
+      (author || tags.length > 0) && (
+        <div class="meta-line">
+          {author && <span class="tag">Tác giả: {author}</span>}
+          {tags.map((t) => (
+            <a class="tag" href={withBase(`tags/${t}`)}>
+              #{t}
+            </a>
+          ))}
+        </div>
+      )
+    }
 
-    <Divider />
+    <!-- {imageSrc && (
+      <figure class="post-cover-figure">
+        <img src={imageSrc} alt={title} class="post-cover-image" />
+      </figure>
+    )} -->
+
+    <!-- <Divider /> -->
 
     <slot />
 
@@ -57,7 +72,7 @@ const formatted = pubDate.toLocaleDateString("vi-VN", {
           </p>
           <p>
             {tags.map((t) => (
-              <a class="tag" href={`/tags/${t}`}>
+              <a class="tag" href={withBase(`tags/${t}`)}>
                 #{t}
               </a>
             ))}
@@ -73,6 +88,29 @@ const formatted = pubDate.toLocaleDateString("vi-VN", {
     margin-top: 3rem;
   }
   .meta-line {
-    margin-top: -0.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: -0.2rem;
+    margin-bottom: 2rem;
+  }
+  span.tag {
+    cursor: default;
+  }
+  .post-cover-figure {
+    margin: 1.5rem 0 2.5rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--color-steel-light);
+    box-shadow: 0 4px 16px rgba(33, 29, 24, 0.05);
+    background: var(--color-paper-dim);
+  }
+  .post-cover-image {
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: cover;
+    display: block;
   }
 </style>

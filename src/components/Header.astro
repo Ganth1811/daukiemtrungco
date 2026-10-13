@@ -1,13 +1,13 @@
 ---
 import CrossMark from "./CrossMark.astro";
 import { NAV_LINKS } from "../nav";
+import { withBase } from "../consts";
 ---
 
 <header class="site-header">
   <div class="wrap bar">
-    <a href="/" class="brand">
-      <CrossMark size={22} />
-      <span>HEMAVN</span>
+    <a href={withBase()} class="brand">
+      <span>Đấu Kiếm Trung Cổ</span>
     </a>
     <nav>
       {NAV_LINKS.map((link) => <a href={link.href}>{link.label}</a>)}
@@ -20,37 +20,62 @@ import { NAV_LINKS } from "../nav";
     border-bottom: 1px solid var(--color-steel-light);
     padding: 1.1rem 0;
   }
+
   .bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
   }
+
   .brand {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.15rem;
-    color: var(--color-ink);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    color: var(--color-ink, #211d18);
     text-decoration: none;
+    transition: color 0.2s ease;
   }
+
   .brand:hover {
-    color: var(--color-oxblood);
+    color: var(--color-oxblood, #6e2a34);
   }
+
   nav {
     display: flex;
     align-items: center;
-    gap: 1.4rem;
-    font-size: 0.92rem;
+    gap: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
   }
+
   nav a {
     color: var(--color-ink-soft);
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: color 0.2s ease;
+    position: relative;
   }
+
   nav a:hover {
-    color: var(--color-oxblood);
+    color: var(--color-oxblood, #6e2a34);
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background-color: var(--color-oxblood, #6e2a34);
+    transition: width 0.25s ease;
+  }
+
+  nav a:hover::after {
+    width: 100%;
   }
 </style>

@@ -3,6 +3,8 @@
 // Nội dung bên trong (eyebrow/h1/lede...) do từng trang tự cung cấp qua
 // slot "hero"; nếu trang không cung cấp, BaseLayout sẽ tự fallback về
 // <h1>{title}</h1>.
+import { withBase } from "../consts";
+
 interface Props {
   compact?: boolean;
 }
@@ -10,7 +12,11 @@ const { compact = false } = Astro.props;
 ---
 
 <section class:list={["hero", { "hero--compact": compact }]}>
-  <div class="hero-photo" data-parallax></div>
+  <div
+    class="hero-photo"
+    data-parallax
+    style={`background-image: url('${withBase("images/dermeyer.jpg")}');`}
+  ></div>
   <div class="hero-scrim"></div>
   <div class="hero-inner wrap">
     <slot />
@@ -39,7 +45,6 @@ const { compact = false } = Astro.props;
   .hero-photo {
     position: absolute;
     inset: -12% 0;
-    background-image: url("/images/dermeyer.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

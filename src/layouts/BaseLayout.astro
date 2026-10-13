@@ -3,6 +3,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import ScrollReveal from "../components/ScrollReveal.astro";
 import HeroBanner from "../components/HeroBanner.astro";
+import { withBase } from "../consts";
 import "../styles/global.css";
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
 }
 const {
   title,
-  description = "Blog tiếng Việt về HEMA (Historical European Martial Arts) — kỹ thuật, lịch sử và tài liệu kiếm thuật cổ.",
+  description = "Tổng hợp các bài viết chia sẻ về HEMA - Historical European Martial Arts bằng tiếng Việt.",
   heroCompact = false,
 } = Astro.props;
 ---
@@ -24,7 +25,8 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title} · Đấu Kiếm Trung Cổ</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
+    <link rel="sitemap" href={withBase("sitemap-index.xml")} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,7 +43,7 @@ const {
     <Header />
     <HeroBanner compact={heroCompact}>
       <slot name="hero">
-        <h1>{title}</h1>
+        <h1 class="hero-title">{title}</h1>
       </slot>
     </HeroBanner>
     <main class="wrap">
@@ -51,3 +53,29 @@ const {
     <ScrollReveal />
   </body>
 </html>
+
+<style>
+  .hero-title,
+  :global(.hero h1) {
+    position: relative;
+    text-wrap: balance;
+    animation: fade-up 0.7s ease both;
+    animation-delay: 0.08s;
+  }
+
+  :global(.hero .eyebrow) {
+    animation: fade-up 0.7s ease both;
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
